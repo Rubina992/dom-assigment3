@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="container"></div>
+
+  <script >const data = [
+  {
+    id: 1,
+    title: "Web Development",
+    image: "pic 1.jpg",
+    detailsPage: "details1.html"
+  },
+
+  {
+    id: 2,
+    title: "Graphic Design",
+    image: "pic2.webp",
+    detailsPage: "details2.html"
+  },
+
+  {
+    id: 3,
+    title: "App Development",
+    image: "pic3.avif",
+    detailsPage: "details3.html"
+  },
+
+  {
+    id: 4,
+    title: "Digital Marketing",
+    image: "pic4.jpg",
+    detailsPage: "details4.html"
+  }
+];
+
+const container = document.getElementById("container");
+
+data.map((item) => {
+
+  container.innerHTML += `
+  
+  <div class="card">
+      <img src="${item.image}" alt="">
+      <h2>${item.title}</h2>
+
+      <button onclick="openPage('${item.detailsPage}')">
+        Details
+      </button>
+  </div>
+
+  `;
+});
+
+function openPage(page){
+    window.location.href = page;
+}
+
+  </script>
+</body>
+</html>
